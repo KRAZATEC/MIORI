@@ -7,7 +7,12 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 
 class MioriSetup {
- static readonly string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","MIORI-0.8");
+ #if PUBLIC_BUILD
+ const string installFolder="MIORI";
+ #else
+ const string installFolder="MIORI-0.8";
+ #endif
+ static readonly string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs",installFolder);
  static void Safe(string path){
    for(var d=new DirectoryInfo(path);d!=null;d=d.Parent)
       if(d.Exists && (d.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked directories are not supported.");

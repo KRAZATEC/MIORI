@@ -15,6 +15,16 @@ MIORI lives beside your Windows taskbar. Double-click the pet to capture a task,
 > [!NOTE]
 > This is a Windows x64 development preview. The animated Chibi character ships as source. The personal portrait, texture atlases, exported models, voice model and Windows installer are separate from this checkout.
 
+## Download for Windows
+
+Get **MIORI-0.8.0-Windows-x64-Setup.exe** from the [MIORI 0.8.0 release](https://github.com/KRAZATEC/MIORI/releases/tag/v0.8.0). The installer needs Windows 10 or 11 x64, WebView2 and .NET Framework 4.8.
+
+1. Quit any running MIORI instance from the tray. Back up your profile if upgrading.
+2. Run Setup and confirm installation. The installer is unsigned, so Windows may show a SmartScreen warning. The release includes SHA-256 checksums.
+3. Open `%LOCALAPPDATA%\Programs\MIORI\MIORI.exe` after installation. Run the same Setup again to uninstall. Your local profile stays on the computer.
+
+The release includes Chibi, local commands and the English Vosk wake model. Ollama and online AI providers are optional and need separate setup.
+
 ## Try the pet
 
 Choose **Companion → Chibi → Show on desktop → Save changes**. Open a pose below to see the actual renderer.
