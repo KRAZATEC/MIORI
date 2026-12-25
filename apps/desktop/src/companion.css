@@ -14,7 +14,7 @@
   text-align: center;
   background:
     linear-gradient(#13153022, #50237640),
-    url(/night.png) 93% center/cover;
+    var(--night) 93% center/cover;
   border-radius: 16px;
   padding: 10px;
   overflow: hidden;

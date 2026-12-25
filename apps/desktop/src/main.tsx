@@ -52,7 +52,7 @@ import { Quick } from "./Quick";
 
 import { modules, Workspace, Voice } from "./Workspace";
 import { make, search as lookupMemory, sensitive } from "./work";
-import { Studio, signal, Chibi, useDirector } from "./Chibi";
+import { Studio, signal, Chibi, useDirector, hasPortrait } from "./Chibi";
 import { TaskProposal } from "./TaskProposal";
 const pages = {
   Today: Sun,
@@ -94,9 +94,14 @@ function Mark() {
     </svg>
   );
 }
+declare const __MIORI_NIGHT__: boolean;
+if (__MIORI_NIGHT__) {
+  document.documentElement.style.setProperty("--night", "url(/night.png)");
+}
+
 function Portrait() {
   const [failed, set] = useState(false);
-  return failed ? (
+  return failed || !hasPortrait ? (
     <span role="img" aria-label="Miori">
       <Mark />
     </span>

@@ -7,7 +7,7 @@
 .workspace .banner {
   background:
     linear-gradient(90deg, #211937 4%, #201934bf 50%, #18142933),
-    url(/night.png) center 50% / cover;
+    var(--night) center 50% / cover;
   border-radius: 20px;
   padding: 30px 32px;
   border: 1px solid #c4aeff2b;

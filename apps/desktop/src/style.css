@@ -1,3 +1,6 @@
+:root {
+  --night: radial-gradient(ellipse at 72% 85%, #7552a5, #352750 48%, #13142c);
+}
 * {
   box-sizing: border-box;
 }
@@ -325,7 +328,7 @@ article,
   overflow: hidden;
   background:
     linear-gradient(90deg, #1b182fef, #211b37b5 37%, transparent 70%),
-    url(/night.png) center 49% / cover;
+    var(--night) center 49% / cover;
   display: flex;
   align-items: center;
   min-height: clamp(300px, 38vh, 410px);
@@ -625,7 +628,7 @@ h1 > span {
 .preview {
   height: 300px;
   text-align: center;
-  background: url(/night.png) center/cover;
+  background: var(--night) center/cover;
 }
 .preview img {
   height: 100%;

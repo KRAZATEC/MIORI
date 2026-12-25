@@ -1,4 +1,5 @@
 declare const __MIORI_STYLES__: string[];
+export const hasPortrait = __MIORI_STYLES__.includes("Portrait");
 function readStyle() {
   const name = localStorage.getItem("miori-style") || "Chibi";
   return __MIORI_STYLES__.includes(name) ? name : "Chibi";

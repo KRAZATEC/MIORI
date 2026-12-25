@@ -46,7 +46,7 @@ try {
     .locator(".stage")
     .screenshot({ path: "../../Miori-character.png" });
   if (existsSync("dist/pose.json")) {
-    assert.ok(existsSync("dist/pose.json"));
+    assert.ok(existsSync("dist/miori.png"));
     await click("Rig");
     await click("Speaking");
     const canvas = page.locator(".stage canvas");
