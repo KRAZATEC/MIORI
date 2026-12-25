@@ -1,0 +1,21 @@
+# Windows privacy and recovery review
+
+MIORI 0.2 is a local single-user prototype. The renderer is trusted application code. The service and native helper run with the same Windows account. They do not provide a security boundary against a malicious process running as this user.
+
+| Surface | Control | Evidence and remaining risk |
+|---|---|---|
+| Core | Ephemeral IPv4 loopback port, per-launch bearer token in inherited stdin, host/origin guard and request size limit | Service tests cover missing credentials, foreign host, bad origin and validation. No public API or renderer token. |
+| Model | Rust sends individual prompts to a fixed loopback Ollama endpoint, no redirect or system proxy, no HTML rendering | Synthetic stream tests include incomplete output and cancellation. The user's Ollama installation must be trusted. |
+| Plan | Task proposals accept only tasks.create, 1–8 steps, bounded duration and title. The service stores immutable proposed arguments with nonce, revision and two-minute expiry. Approval consumes the nonce in the write transaction. | Tests cover stale version, decline, invalid arguments, unknown tool, excessive steps and replay. Ordinary manual task edits are still available. This is not a general autonomous agent. |
+| Approval trust | Main-window IPC only for workspace and native device operations. Windows confirmations default to No. | A compromised renderer could still perform ordinary local edits. Profile settings are preferences rather than OS-enforced security grants. |
+| Local data | SQLite WAL, schema 2 migration, snapshot, guarded revision, readback and outbox in one transaction | Tests reopen data and validate stale writes, cyclic links, malformed schedules and corrupted restores. Snapshot updates are designed for a modest personal profile. There is no at-rest encryption. |
+| Backup | Internal profile snapshots with SHA-256, no service token. Restoration saves a safety copy and disables automated features. A separate SQLite utility validates integrity, FK consistency, schema and hash, then stages an offline restore. | Corruption and cancellation tests. A hash is not a signature. Protect exports and use only your own backups. Older snapshots, chat transcripts and files may retain deleted material. |
+| Voice | Windows helper starts on demand. Bounded recognition fills the composer. Stop terminates the helper. Recognition and speaking are mutually exclusive. | Installed recognizer enumeration only. Audio capture and actual speech output require user device testing. |
+| Alerts | Durable occurrence keys and 90-second recovery lease. No task content in Windows balloon. Submitted means a request was made. | Synthetic restart, failure and replay tests. No exactly-once delivery guarantee or OS visibility claim. |
+| Radar | Fixed HTTPS source mappings, public address selection before connection, no redirect, size bound, TLS hostname verification and text-only display. | Three public sources queried successfully. Tests cover duplicate titles, bad links, oversized XML and doctype. No unrestricted user URLs. Feed cancellation prevents commit, and does not terminate a blocking HTTP read. |
+| Windows helper | Fixed operations, no command interpreter, new report files only, local Documents/MIORI, checks for reparse points, native confirmation and file readback | No arbitrary app paths or external sends. Check-then-open limitations remain under competing local processes. File and launch tests against real user folders were intentionally avoided. |
+| Distribution | Fixed versioned per-user installation, extraction path checks, file verification, matching-file removal, external checksums | Unsigned development binary. Package inventory is not a full license audit. No verified distribution rights for the portrait, no remote updater. |
+
+## Recovery principles
+
+The migration adds log, approvals, backups, alerts and feeds. The existing single profile record now includes bounded workspace collections. Profile restore excludes audit and feed cache, and does not reset the outgoing event sequence. Pending approvals are cleared on service start. Take an offline backup before changing versions. The service rejects newer database schemas. No deletion of a user profile is part of uninstall.

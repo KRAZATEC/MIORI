@@ -1,0 +1,43 @@
+name: Windows checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    timeout-minutes: 40
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v6
+      - working-directory: services/core
+        run: |
+          uv sync --frozen --python 3.13
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv run --frozen ruff check .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv run --frozen pytest -q . ../../tools/test_backup.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv run --frozen python contracts.py --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - working-directory: apps/desktop
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node quick.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node smoke.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node workflow.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node character.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+

@@ -1,0 +1,233 @@
+.workspace {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace .banner {
+  background:
+    linear-gradient(90deg, #211937 4%, #201934bf 50%, #18142933),
+    url(/night.png) center 50% / cover;
+  border-radius: 20px;
+  padding: 30px 32px;
+  border: 1px solid #c4aeff2b;
+}
+.workspace .banner h2 {
+  font-size: 1.7em;
+}
+.workspace .banner p {
+  max-width: 65%;
+  margin: 8px 0;
+  color: #e2dbf4;
+}
+.workspace .line button,
+.workspace .line select,
+.workspace .line input {
+  width: auto;
+  margin: 0;
+  max-width: 100%;
+}
+.workspace .line input:not([type="number"]) {
+  flex: 1;
+  min-width: 125px;
+}
+.workspace .fields {
+  gap: 15px;
+}
+.workspace .line input[type="number"] {
+  width: 92px;
+}
+.workspace .line button {
+  min-height: 38px;
+}
+.workspace textarea {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #131322;
+  color: inherit;
+  border: 1px solid #ffffff25;
+  font: inherit;
+  font-weight: 440;
+}
+.workspace .toggle,
+.workspace .log {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+.workspace .toggle small,
+.workspace .log small {
+  display: block;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.toggle input {
+  flex: none;
+}
+.log > div {
+  flex: 1;
+  min-width: 0;
+}
+.log span {
+  font-size: 0.82em;
+  color: var(--lav);
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #b099ff14;
+}
+.log {
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92em;
+}
+.workspace .entry p {
+  white-space: pre-wrap;
+}
+.entry .line {
+  margin-top: 14px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.week button {
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 2px;
+  border: 1px solid var(--border);
+}
+.week button b {
+  font-size: 1.45em;
+}
+.workspace .selected {
+  background: #b593ff2e;
+  color: #dccbff;
+  border-color: #c5b7ff66;
+}
+.workspace .pending,
+.notice {
+  border: 1px solid #baa3ff74;
+  background: #30274b;
+  border-radius: 18px;
+  padding: 18px;
+  position: sticky;
+  top: 6px;
+  z-index: 5;
+  box-shadow: 0 10px 32px #08061088;
+}
+.pending .line {
+  margin-top: 10px;
+}
+.notice {
+  overflow-wrap: anywhere;
+}
+.habit {
+  display: flex;
+  gap: 5px;
+}
+.habit span {
+  width: 13px;
+  height: 13px;
+  background: #544a64;
+  border-radius: 3px;
+}
+.habit .filled {
+  background: var(--lav);
+}
+.workspace progress {
+  width: 100%;
+  accent-color: var(--lav);
+}
+.workspace .slot b {
+  flex: 1;
+  min-width: 110px;
+}
+.workspace .entry h2 {
+  min-width: 0;
+}
+.workspace .card {
+  padding: 22px;
+}
+.workspace .entry small {
+  overflow-wrap: anywhere;
+}
+.shell aside {
+  scrollbar-width: thin;
+  scrollbar-color: #504566 transparent;
+}
+.shell .brand {
+  min-height: 70px;
+  height: 75px;
+}
+.nav button {
+  min-height: 38px;
+  margin: 1px 0;
+}
+.nav small {
+  margin: 15px 0 6px 14px;
+}
+.avatar output {
+  position: absolute;
+  bottom: 0;
+  background: #241b3bdd;
+  border-radius: 15px;
+  color: white;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.shell .chat .line {
+  gap: 6px;
+}
+.chat .chip {
+  min-height: 32px;
+}
+.workspace .fields .line label select {
+  width: auto;
+  margin-left: 10px;
+}
+.workspace .fields button.square {
+  width: 38px;
+}
+.chat .messages {
+  min-height: 100px;
+}
+.chat {
+  overflow: auto;
+}
+.workspace button:disabled {
+  opacity: 0.45;
+}
+.avatar img {
+  object-fit: contain;
+}
+.chat .line small {
+  font-size: 0.76em;
+}
+@media (max-height: 780px) {
+  .nav button {
+    min-height: 35px;
+  }
+  .nav small {
+    margin-top: 10px;
+  }
+  .shell .brand {
+    min-height: 63px;
+    height: 63px;
+  }
+}
+@media (max-width: 800px) {
+  .workspace .card {
+    padding: 16px;
+  }
+  .log {
+    flex-wrap: wrap;
+  }
+  .workspace .banner p {
+    max-width: 90%;
+  }
+}

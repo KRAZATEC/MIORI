@@ -1,0 +1,927 @@
+{
+  "components": {
+    "schemas": {
+      "Block": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "minutes": {
+            "maximum": 720.0,
+            "minimum": 5.0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "start": {
+            "exclusiveMaximum": 253402300800000.0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task"
+          },
+          "title": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "start",
+          "minutes"
+        ],
+        "title": "Block",
+        "type": "object"
+      },
+      "Event": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "profile.updated",
+            "default": "profile.updated",
+            "title": "Kind",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "timestamp"
+        ],
+        "title": "Event",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Item": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          },
+          "done": {
+            "default": false,
+            "title": "Done",
+            "type": "boolean"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "minutes": {
+            "default": 30,
+            "maximum": 480.0,
+            "minimum": 5.0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "priority": {
+            "default": "Normal",
+            "enum": [
+              "Normal",
+              "High",
+              "Low"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          },
+          "remind": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 253402300800000.0,
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remind"
+          },
+          "repeat": {
+            "default": "Once",
+            "enum": [
+              "Once",
+              "Daily",
+              "Weekly"
+            ],
+            "title": "Repeat",
+            "type": "string"
+          },
+          "started": {
+            "default": false,
+            "title": "Started",
+            "type": "boolean"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
+      "Operation": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "model",
+            "enum": [
+              "report",
+              "folder",
+              "calculator",
+              "voice",
+              "model",
+              "radar",
+              "alert",
+              "archive",
+              "inventory",
+              "github",
+              "calendar",
+              "studio",
+              "briefing",
+              "mail_draft"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/Block"
+            },
+            "maxItems": 1000,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "engine": {
+            "default": "brief",
+            "maxLength": 128,
+            "title": "Engine",
+            "type": "string"
+          },
+          "first_run": {
+            "default": 0,
+            "exclusiveMaximum": 253402300800000.0,
+            "minimum": 0.0,
+            "title": "First Run",
+            "type": "integer"
+          },
+          "goal": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Goal",
+            "type": "string"
+          },
+          "hours": {
+            "default": 0,
+            "enum": [
+              0,
+              1,
+              24,
+              168
+            ],
+            "title": "Hours",
+            "type": "integer"
+          },
+          "key": {
+            "default": "",
+            "maxLength": 128,
+            "title": "Key",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "jobs",
+              "job_reply",
+              "job_log",
+              "job_add",
+              "job_read",
+              "job_pause",
+              "job_run",
+              "job_delete",
+              "job_tick",
+              "memory_search",
+              "propose",
+              "audit",
+              "backup",
+              "delete_backup",
+              "restore",
+              "preview",
+              "approve",
+              "decline",
+              "radar",
+              "claim",
+              "reported",
+              "report",
+              "cancel",
+              "record"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "status": {
+            "default": "failed",
+            "enum": [
+              "submitted",
+              "shown",
+              "failed",
+              "declined",
+              "requested",
+              "saved",
+              "stopped"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ProposedTask"
+            },
+            "maxItems": 8,
+            "title": "Steps",
+            "type": "array"
+          },
+          "version": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Operation",
+        "type": "object"
+      },
+      "Options": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "default": false,
+            "title": "Alerts",
+            "type": "boolean"
+          },
+          "daily": {
+            "default": false,
+            "title": "Daily",
+            "type": "boolean"
+          },
+          "desktop": {
+            "default": false,
+            "title": "Desktop",
+            "type": "boolean"
+          },
+          "feed": {
+            "default": "NASA",
+            "enum": [
+              "NASA",
+              "AI papers",
+              "Python releases",
+              "Robotics",
+              "Machine learning",
+              "Rust releases",
+              "Node releases"
+            ],
+            "title": "Feed",
+            "type": "string"
+          },
+          "history": {
+            "default": false,
+            "title": "History",
+            "type": "boolean"
+          },
+          "paused": {
+            "default": false,
+            "title": "Paused",
+            "type": "boolean"
+          },
+          "quiet": {
+            "default": true,
+            "title": "Quiet",
+            "type": "boolean"
+          },
+          "routine": {
+            "default": false,
+            "title": "Routine",
+            "type": "boolean"
+          },
+          "speech": {
+            "default": false,
+            "title": "Speech",
+            "type": "boolean"
+          },
+          "topic": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "title": "Options",
+        "type": "object"
+      },
+      "Profile": {
+        "additionalProperties": false,
+        "properties": {
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            },
+            "maxItems": 200,
+            "title": "Projects",
+            "type": "array"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings",
+            "default": {
+              "motion": false,
+              "name": "",
+              "pinned": true,
+              "scale": 100,
+              "size": 320,
+              "visible": false
+            }
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 2000,
+            "title": "Tasks",
+            "type": "array"
+          },
+          "timer": {
+            "$ref": "#/components/schemas/Timer",
+            "default": {
+              "minutes": 25
+            }
+          },
+          "version": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "work": {
+            "$ref": "#/components/schemas/Workspace",
+            "default": {
+              "blocks": [],
+              "history": [],
+              "options": {
+                "alerts": false,
+                "daily": false,
+                "desktop": false,
+                "feed": "NASA",
+                "history": false,
+                "paused": false,
+                "quiet": true,
+                "routine": false,
+                "speech": false,
+                "topic": ""
+              },
+              "records": []
+            }
+          }
+        },
+        "title": "Profile",
+        "type": "object"
+      },
+      "Project": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "Project",
+        "type": "object"
+      },
+      "ProposedTask": {
+        "additionalProperties": false,
+        "properties": {
+          "minutes": {
+            "maximum": 480.0,
+            "minimum": 5.0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "tool": {
+            "const": "tasks.create",
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "title",
+          "minutes"
+        ],
+        "title": "ProposedTask",
+        "type": "object"
+      },
+      "Record": {
+        "additionalProperties": false,
+        "properties": {
+          "dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "maxItems": 4000,
+            "title": "Dates",
+            "type": "array"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "interval": {
+            "default": 0,
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Interval",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "Memory",
+              "Note",
+              "Card",
+              "Decision",
+              "Milestone",
+              "Habit",
+              "Draft",
+              "Source"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "origin": {
+            "default": "Manual",
+            "maxLength": 600,
+            "title": "Origin",
+            "type": "string"
+          },
+          "pinned": {
+            "default": false,
+            "title": "Pinned",
+            "type": "boolean"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          },
+          "text": {
+            "default": "",
+            "maxLength": 12000,
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "updated": {
+            "minimum": 0.0,
+            "title": "Updated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "updated"
+        ],
+        "title": "Record",
+        "type": "object"
+      },
+      "Settings": {
+        "additionalProperties": false,
+        "properties": {
+          "motion": {
+            "default": false,
+            "title": "Motion",
+            "type": "boolean"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Name",
+            "type": "string"
+          },
+          "pinned": {
+            "default": true,
+            "title": "Pinned",
+            "type": "boolean"
+          },
+          "scale": {
+            "default": 100,
+            "maximum": 125.0,
+            "minimum": 90.0,
+            "title": "Scale",
+            "type": "integer"
+          },
+          "size": {
+            "default": 320,
+            "maximum": 540.0,
+            "minimum": 200.0,
+            "title": "Size",
+            "type": "integer"
+          },
+          "visible": {
+            "default": false,
+            "title": "Visible",
+            "type": "boolean"
+          }
+        },
+        "title": "Settings",
+        "type": "object"
+      },
+      "Timer": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 253402300800000.0,
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "left": {
+            "anyOf": [
+              {
+                "maximum": 10800000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left"
+          },
+          "minutes": {
+            "default": 25,
+            "maximum": 180.0,
+            "minimum": 1.0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task"
+          }
+        },
+        "title": "Timer",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Workspace": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/Block"
+            },
+            "maxItems": 1000,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "History",
+            "type": "array"
+          },
+          "options": {
+            "$ref": "#/components/schemas/Options",
+            "default": {
+              "alerts": false,
+              "daily": false,
+              "desktop": false,
+              "feed": "NASA",
+              "history": false,
+              "paused": false,
+              "quiet": true,
+              "routine": false,
+              "speech": false,
+              "topic": ""
+            }
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "maxItems": 2000,
+            "title": "Records",
+            "type": "array"
+          }
+        },
+        "title": "Workspace",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "FastAPI",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/operate": {
+      "put": {
+        "operationId": "operate_v1_operate_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Operation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Operate"
+      }
+    },
+    "/v1/profile": {
+      "get": {
+        "operationId": "profile_v1_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Profile"
+      },
+      "put": {
+        "operationId": "update_v1_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Profile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update"
+      }
+    }
+  }
+}

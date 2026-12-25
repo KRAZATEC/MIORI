@@ -1,0 +1,1 @@
+Keep profile writes in the Python service. Never expose arbitrary shell or network calls to the renderer. Keep credentials, personal data and unlicensed assets out of Git. Use isolated temporary profiles in tests. Run the checks listed in README and document unsupported features accurately.

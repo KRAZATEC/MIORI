@@ -1,0 +1,221 @@
+body:has(.quick) {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+.quick {
+  width: 100%;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #faf6ff;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.quick :is(.qbar, .qanswer, .qmenu, .qfile),
+.quick > .qresult {
+  background: linear-gradient(118deg, #302944, #191724 80%);
+  border: 1px solid #9582b6;
+  border-radius: 18px;
+}
+.quick .qbar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 5px 6px 9px;
+  border-radius: 26px;
+}
+.quick button {
+  min-height: 32px;
+  padding: 0 7px;
+  border-radius: 12px;
+  gap: 5px;
+  font-size: 13px;
+}
+.quick button svg {
+  width: 16px;
+  height: 16px;
+}
+.quick .qbar button {
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+  color: #e8ddff;
+}
+.quick .qbar button:first-of-type {
+  background: #eee4ff13;
+}
+.quick .qbar button:first-of-type svg {
+  width: 20px;
+  height: 20px;
+}
+.quick .qbar button[aria-expanded="true"] {
+  background: #8564c0;
+}
+.quick .qbar .qsend {
+  background: #d3b7ff;
+  color: #221636;
+}
+.quick .qbar .qsend:disabled {
+  opacity: 0.68;
+}
+.quick .qsend svg {
+  stroke-width: 2.6;
+}
+.quick .qinput {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+}
+.quick input:not([type="checkbox"], [type="file"]) {
+  border: 0;
+  background: none;
+  outline: none;
+  box-shadow: none;
+  font-size: 15px;
+  padding: 0;
+  width: 100%;
+  height: 21px;
+}
+.quick input::placeholder {
+  color: #c9c1d6;
+}
+.quick .qbar:focus-within {
+  border-color: #d6bfff;
+  box-shadow: inset 0 0 12px #c99eff11;
+}
+.quick small {
+  font-size: 11px;
+  color: #d4b8ff;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick .qmenu {
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+  max-height: 211px;
+  overflow: auto;
+}
+.quick .qmenu label {
+  font-size: 13px;
+}
+.quick .qrow,
+.quick .qfile,
+.quick .qanswer {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.quick .qrow button,
+.quick .qfile button {
+  background: #ffffff0d;
+}
+.quick .qrow button:hover,
+.quick .qfile button:hover {
+  background: #ffffff21;
+}
+.quick .qrow button {
+  flex: auto;
+}
+.quick .qrow select {
+  height: 32px;
+  flex: 1 1 190px;
+  font-size: 13px;
+  background: #211d30;
+  border: 1px solid #55466e;
+  border-radius: 10px;
+  padding: 4px;
+}
+.quick .qanswer {
+  align-items: flex-start;
+}
+.quick .qresult {
+  flex: 1;
+  padding: 11px 6px 11px 14px;
+  font-size: 14px;
+  max-height: 155px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  scrollbar-width: thin;
+}
+.quick .qtools {
+  display: flex;
+  align-items: center;
+  margin: 5px 5px 0 0;
+}
+.quick .qtools button {
+  padding: 0 5px;
+}
+.quick .qfile {
+  padding: 4px;
+}
+.quick .qfile button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.quick .qfile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick:has(.qpages) .qresult {
+  max-height: 126px;
+}
+.quick .qthumbnail {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100px;
+}
+.quick .qpages {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #282339;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.quick .qpages button {
+  min-height: 27px;
+  background: #ffffff0a;
+}
+.quick:has(.qfile) .qanswer {
+  max-height: 130px;
+  overflow: auto;
+}
+
+.quick .inbox {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  display: block;
+}
+.quick .inbox button {
+  background: #ffffff12;
+  margin: 3px 0;
+  display: flex;
+  max-width: 100%;
+  text-align: left;
+}
+.quick .inbox .line {
+  display: flex;
+  gap: 5px;
+}
+.quick .inbox .line input {
+  flex: 1;
+  color: white;
+  background: #171426;
+  padding: 6px;
+  height: 32px;
+  border-radius: 8px;
+}

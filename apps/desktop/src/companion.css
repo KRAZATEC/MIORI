@@ -1,0 +1,388 @@
+.doll {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 4px #2813483d);
+  user-select: none;
+}
+.studio {
+  display: grid;
+  gap: 14px;
+}
+.stage {
+  height: clamp(270px, 38vh, 380px);
+  text-align: center;
+  background:
+    linear-gradient(#13153022, #50237640),
+    url(/night.png) 93% center/cover;
+  border-radius: 16px;
+  padding: 10px;
+  overflow: hidden;
+}
+.stage img {
+  height: 100%;
+}
+.stage .doll {
+  width: auto;
+  cursor: pointer;
+}
+.studio .line {
+  gap: 7px;
+}
+.studio .line button {
+  min-height: 32px;
+  font-size: 0.83em;
+  padding: 0 12px;
+}
+.studio small {
+  display: block;
+}
+.avatar .doll {
+  width: 98%;
+  height: auto;
+  max-height: 98%;
+  align-self: center;
+}
+.doll .head {
+  transform-origin: 160px 215px;
+}
+.doll .hairBack {
+  transform-origin: 160px 95px;
+}
+.doll .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.doll .ear {
+  transform-origin: 83px 82px;
+}
+.doll .armR,
+.doll .armL {
+  transform-origin: 103px 230px;
+}
+.doll .iris {
+  transition: transform 0.3s ease-out;
+}
+.doll.Resting .head {
+  transform: rotate(-9deg) translateY(6px);
+}
+.doll.Thinking .head {
+  transform: rotate(9deg);
+}
+.doll.Reading .head,
+.doll.Focusing .head {
+  transform: translateY(7px);
+}
+.doll.Waving .armR {
+  transform: rotate(110deg);
+}
+.doll.Listening .head {
+  transform: rotate(-6deg);
+}
+.doll .book {
+  transform-origin: 160px 300px;
+}
+.doll.Thinking .iris {
+  translate: 1px -3px;
+}
+.doll.Focusing .iris,
+.doll.Reading .iris {
+  translate: 0 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doll.animated .eye {
+    animation: blinkEyes 4.8s infinite;
+  }
+  .doll.animated .ear {
+    animation: earFlick 6.3s infinite;
+  }
+  .doll.animated .hairBack {
+    animation: swingHair 4.7s ease-in-out infinite alternate;
+  }
+  .doll.animated.Idle .head,
+  .doll.animated.Happy .head {
+    animation: nodHead 3.8s ease-in-out infinite alternate;
+  }
+  .doll.animated .ping,
+  .doll.animated .book {
+    animation: bobBook 1.3s ease-in-out infinite alternate;
+  }
+  .doll.animated.Waving .armR {
+    animation: greet 0.38s ease-in-out infinite alternate;
+  }
+  .doll.animated.Resting .head {
+    animation: sleeping 3s ease-in-out infinite alternate;
+  }
+  .doll.animated.Focusing .armR,
+  .doll.animated.Focusing .armL {
+    animation: typing 0.42s ease-in-out infinite alternate;
+  }
+  .doll.animated.Focusing .armL {
+    animation-delay: -0.42s;
+  }
+  @keyframes swingHair {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes blinkEyes {
+    0%,
+    52%,
+    56%,
+    93%,
+    97%,
+    100% {
+      transform: scaleY(1);
+    }
+    54%,
+    95% {
+      transform: scaleY(0.055);
+    }
+  }
+  @keyframes earFlick {
+    0%,
+    71%,
+    82%,
+    100% {
+      transform: rotate(0deg);
+    }
+    74%,
+    79% {
+      transform: rotate(-10deg);
+    }
+    77% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes nodHead {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: translateY(3px) rotate(2.5deg);
+    }
+  }
+  @keyframes greet {
+    from {
+      transform: rotate(86deg);
+    }
+    to {
+      transform: rotate(119deg);
+    }
+  }
+  @keyframes bobBook {
+    to {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes sleeping {
+    to {
+      transform: rotate(-7deg) translateY(10px);
+    }
+  }
+  @keyframes typing {
+    from {
+      transform: rotate(-24deg);
+    }
+    to {
+      transform: rotate(-35deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doll .iris {
+    transform: none !important;
+    transition: none;
+  }
+}
+.doll:not(.animated) .iris {
+  transform: none !important;
+  transition: none;
+}
+
+.bubble.hello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hello .mini {
+  height: 90px;
+  flex: 0 0 82px;
+  overflow: hidden;
+}
+.hello .mini .doll {
+  height: 110px;
+  width: 82px;
+}
+.dueStrip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f2e4ff;
+  border: 1px solid #9075b7;
+  background: #312342;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.dueStrip svg {
+  width: 17px;
+  flex: none;
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.kanban section {
+  min-height: 150px;
+  border-radius: 16px;
+  background: #131321;
+  padding: 12px;
+}
+.kanban h3 {
+  font-size: 0.93rem;
+  color: #d7c7ff;
+}
+.kanban section > div {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  margin: 9px 0;
+  background: #262336;
+  border: 1px solid #423a5c;
+  border-radius: 12px;
+  cursor: grab;
+}
+.kanban .link {
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: normal;
+  justify-content: flex-start;
+}
+.kanban select {
+  min-width: 0;
+  width: 100%;
+  font-size: 0.8rem;
+}
+@media (max-width: 950px) {
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}
+.avatar .mioriRig {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.petFrame {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+}
+.petFrame .doll {
+  align-self: flex-end;
+}
+.petMenu {
+  position: absolute;
+  inset: 3% 2% 18%;
+  border: 1px solid #9d8ab6;
+  overflow: auto;
+  padding: 6px;
+  background: #201b33f7;
+  border-radius: 15px;
+  z-index: 3;
+}
+.petMenu .petChoices,
+.petChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.avatar .petMenu button {
+  position: static;
+  border-radius: 9px;
+  font-size: 12px;
+  padding: 5px;
+  min-height: 27px;
+}
+.petChoices button[aria-pressed="true"] {
+  background: #c7a5fc;
+  color: #201735;
+}
+.avatar output {
+  pointer-events: none;
+}
+.doll .legL,
+.doll .legR {
+  transform-origin: 137px 294px;
+}
+.doll:is(.Sitting, .Resting) :is(.legL, .legR) {
+  transform: rotate(38deg) scaleY(0.65);
+}
+.doll.Stretching :is(.armL, .armR) {
+  transform: rotate(146deg);
+}
+.doll.Eating :is(.armL, .armR) {
+  transform: rotate(-80deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion.Walking .doll {
+    animation: petBounce 0.43s ease-in-out infinite;
+  }
+  .doll.animated.Walking :is(.legL, .legR) {
+    animation: petLeg 0.86s ease-in-out infinite;
+  }
+  .doll.animated.Walking .legR {
+    animation-delay: -0.43s;
+  }
+  .doll.animated.Walking :is(.armR, .armL) {
+    animation: petArm 0.86s infinite ease-in-out;
+  }
+  .doll.animated.Walking .armL {
+    animation-delay: -0.43s;
+  }
+  .doll.animated.Eating .cookie {
+    animation: nibble 2.1s infinite ease-in-out;
+  }
+}
+@keyframes petBounce {
+  50% {
+    transform: translateY(-2%);
+  }
+}
+@keyframes petLeg {
+  0%,
+  100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-11deg) scaleY(0.84);
+  }
+}
+@keyframes petArm {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+@keyframes nibble {
+  50%,
+  60% {
+    transform: translateY(-42px) rotate(2deg);
+  }
+}

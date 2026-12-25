@@ -1,0 +1,30 @@
+import {chromium} from 'playwright'
+import {preview} from 'vite'
+const server=await preview({preview:{host:'127.0.0.1',port:4179,strictPort:true}})
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try{
+const page=await browser.newPage({viewport:{width:1180,height:770}})
+page.setDefaultTimeout(45000)
+page.on('pageerror',console.error)
+await page.goto('http://127.0.0.1:4179')
+await page.getByText('Browser preview').waitFor()
+await page.evaluate(()=>document.fonts.ready)
+await page.screenshot({path:'../../today.png'})
+const click=name=>page.getByRole('button',{name,exact:true}).first().click()
+await click("Add task")
+await page.getByLabel('Title').fill("Read a book")
+await click("Save task")
+await page.reload()
+await page.getByText("Read a book").waitFor()
+await click("Complete")
+await click("Start focus")
+await click("Pause")
+await click("Reset timer")
+await page.setViewportSize({width:800,height:620})
+await page.screenshot({path:'../../compact.png'})
+await page.getByLabel("Message Miori").fill("remind me to stretch in 15 minutes")
+await click('Send message')
+await page.getByText(/Reminder set for/).waitFor()
+console.log('Dashboard smoke passed')
+} finally {await browser.close();server.httpServer.close()}
+

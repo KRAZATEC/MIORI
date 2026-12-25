@@ -1,0 +1,72 @@
+{
+  "productName": "MIORI",
+  "version": "0.8.0",
+  "identifier": "local.miori.desktop",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MIORI",
+        "width": 1180,
+        "height": 770,
+        "minWidth": 780,
+        "minHeight": 580,
+        "center": true
+      },
+      {
+        "label": "avatar",
+        "url": "index.html#avatar",
+        "title": "Miori companion",
+        "transparent": true,
+        "decorations": false,
+        "width": 300,
+        "height": 380,
+        "visible": false,
+        "resizable": false,
+        "skipTaskbar": true,
+        "shadow": false,
+        "focus": false,
+        "create": false
+      },
+      {
+        "label": "chat",
+        "url": "index.html#chat",
+        "title": "Chat with Miori",
+        "width": 368,
+        "height": 58,
+        "visible": false,
+        "create": false,
+        "transparent": true,
+        "decorations": false,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'",
+      "capabilities": [
+        {
+          "identifier": "avatar-drag",
+          "windows": [
+            "avatar"
+          ],
+          "permissions": [
+            "core:window:allow-start-dragging"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}
